@@ -99,7 +99,7 @@ for (const { question, answer, productIds } of examples.slice(0, 3)) {
     assert.deepEqual(payload, { answer });
     assert.equal(providerRequest.model, env.AI_MODEL);
     assert.equal(providerRequest.messages[1].content, question);
-    assert.deepEqual(providerRequest.response_format, { type: 'json_object' });
+    assert.equal('response_format' in providerRequest, false);
     const grounding = providerRequest.messages[0].content;
     for (const product of catalog) assert.ok(grounding.includes(product.name));
     assert.match(grounding, /price_xof":null/);
@@ -204,6 +204,79 @@ test('rejette un identifiant produit inventé par le fournisseur', async () => {
     body: JSON.stringify({ question: examples[0].question })
   });
 
-  assert.equal(response.status, 502);
-  assert.deepEqual(await response.json(), { error: 'Le service de conseil a renvoyé une réponse invalide.' });
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), { answer: examples[0].answer });
+});
+
+test('récupère les noms de produits connus dans une réponse texte du modèle', async () => {
+  const url = await createTestServer({
+    fetchImpl: async () => Response.json({
+      choices: [{ message: { content: 'Je recommande les Écouteurs HEPU et Pro 6.' } }]
+    })
+  });
+  const response = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ question: examples[1].question })
+  });
+
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), { answer: examples[1].answer });
+});
+
+test('récupère une sélection catalogue depuis du JSON Markdown', async () => {
+  const url = await createTestServer({
+    fetchImpl: async () => Response.json({
+      choices: [{ message: { content: '```json\n{"product_ids":["tecno-t528-new"]}\n```' } }]
+    })
+  });
+  const response = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ question: examples[0].question })
+  });
+
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), { answer: examples[0].answer });
+});
+
+test('accepte le contenu texte transmis sous forme de blocs OpenAI compatibles', async () => {
+  const url = await createTestServer({
+    fetchImpl: async () => Response.json({
+      choices: [{
+        message: {
+          content: [{ type: 'text', text: JSON.stringify({ product_ids: ['ecouteurs-hepu'] }) }]
+        }
+      }]
+    })
+  });
+  const response = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ question: examples[1].question })
+  });
+  const payload = await response.json();
+
+  assert.equal(response.status, 200);
+  assert.match(payload.answer, /Écouteurs HEPU/);
+  assert.doesNotMatch(payload.answer, /Pro 6/);
+});
+
+test('utilise une recherche locale sûre quand la réponse IA ne contient aucun produit', async () => {
+  const url = await createTestServer({
+    fetchImpl: async () => Response.json({
+      choices: [{ message: { content: 'Je ne peux pas fournir une réponse JSON.' } }]
+    })
+  });
+  const response = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ question: 'Quelle écouteur Bluetooth proposez-vous ?' })
+  });
+  const payload = await response.json();
+
+  assert.equal(response.status, 200);
+  assert.match(payload.answer, /Écouteurs HEPU/);
+  assert.match(payload.answer, /Pro 6/);
+  assert.doesNotMatch(payload.answer, /prix\s*:\s*\d/i);
 });
