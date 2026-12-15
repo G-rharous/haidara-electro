@@ -111,6 +111,7 @@ for (const { question, answer, productIds } of examples.slice(0, 3)) {
 
 test('répond aux questions de prix depuis le catalogue sans appeler le fournisseur', async () => {
   const url = await createTestServer({
+    settings: { ...env, AI_API_KEY: '' },
     fetchImpl: async () => assert.fail('Le fournisseur ne doit pas être appelé pour les prix.')
   });
   const response = await fetch(url, {

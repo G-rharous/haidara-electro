@@ -1,8 +1,5 @@
 export function createAssistantHandler({ queryProducts, fetchImpl = fetch, env = process.env }) {
   return async (req, res) => {
-    if (!env.AI_API_URL || !env.AI_API_KEY || !env.AI_MODEL) {
-      return res.status(503).json({ error: 'Assistant IA non configuré.' });
-    }
     const question = req.body?.question;
     if (typeof question !== 'string' || question.trim().length === 0 || question.trim().length > 1000) {
       return res.status(400).json({ error: 'Question invalide.' });
@@ -20,6 +17,10 @@ export function createAssistantHandler({ queryProducts, fetchImpl = fetch, env =
             `${product.name} : ${product.price_xof.toLocaleString('fr-FR')} F CFA`
           ).join(' ; ')}.`
         });
+      }
+
+      if (!env.AI_API_URL || !env.AI_API_KEY || !env.AI_MODEL) {
+        return res.status(503).json({ error: 'Assistant IA non configuré.' });
       }
 
       const response = await fetchImpl(env.AI_API_URL, {
