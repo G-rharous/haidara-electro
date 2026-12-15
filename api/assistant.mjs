@@ -1,3 +1,73 @@
+function normalizeText(value) {
+  return value.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('fr')
+    .replace(/[^a-z0-9]+/g, ' ').trim();
+}
+
+function findProductIds(content, products) {
+  const text = content.trim().replace(/^```(?:json)?\s*|\s*```$/giu, '').trim();
+  const json = text.match(/\{[\s\S]*\}/u)?.[0];
+  if (json) {
+    try {
+      const parsed = JSON.parse(json);
+      if (Array.isArray(parsed.product_ids)) {
+        return parsed.product_ids
+          .filter((id) => typeof id === 'string' && products.some((product) => product.id === id))
+          .slice(0, 3);
+      }
+    } catch {
+      // Some free models wrap otherwise useful product names in malformed JSON.
+    }
+  }
+
+  const normalized = normalizeText(text);
+  const mentioned = products
+    .filter((product) => normalized.includes(normalizeText(product.name)) ||
+      normalized.includes(normalizeText(product.id)))
+    .slice(0, 3)
+    .map((product) => product.id);
+  return mentioned.length ? mentioned : null;
+}
+
+function findProductsFromQuestion(question, products) {
+  const normalized = normalizeText(question);
+  let candidates = products;
+  const isAudioQuestion = /\b(ecouteur|earbud|earpod|casque|headset)\b/u.test(normalized);
+  if (isAudioQuestion) {
+    candidates = products.filter((product) =>
+      /ecouteur|earpod|casque|headset/u.test(normalizeText(`${product.name} ${product.description}`))
+    );
+  } else if (/\b(chargeur|charger|adaptateur)\b/u.test(normalized)) {
+    candidates = products.filter((product) =>
+      /\b(chargeur|charger|adaptateur|gan)\b/u.test(normalizeText(`${product.name} ${product.description}`))
+    );
+  } else if (/\b(telephone|phone|mobile)\b/u.test(normalized)) {
+    candidates = products.filter((product) =>
+      /\b(tecno|itel|telephone|phone|mobile)\b/u.test(normalizeText(`${product.name} ${product.description}`))
+    );
+  }
+
+  const questionTerms = new Set(normalized.split(/\s+/u).filter((term) => term.length > 2));
+  const synonyms = {
+    autonomie: ['batterie', 'standby', 'jours', 'mah', 'autonomes'],
+    bluetooth: ['sans', 'fil', 'wireless'],
+    ecouteur: ['ecouteurs', 'sans', 'fil'],
+    telephone: ['tecno', 'itel', 'phone', 'mobile']
+  };
+  for (const term of questionTerms) {
+    for (const synonym of synonyms[term] || []) questionTerms.add(synonym);
+  }
+  return candidates
+    .map((product) => ({
+      product,
+      score: normalizeText(`${product.name} ${product.description}`).split(/\s+/u)
+        .filter((term) => questionTerms.has(term)).length
+    }))
+    .filter(({ score }) => score > 0 || isAudioQuestion)
+    .sort((left, right) => right.score - left.score || left.product.name.localeCompare(right.product.name, 'fr'))
+    .slice(0, 3)
+    .map(({ product }) => product.id);
+}
+
 export function createAssistantHandler({ queryProducts, fetchImpl = fetch, env = process.env }) {
   return async (req, res) => {
     const question = req.body?.question;
@@ -31,7 +101,6 @@ export function createAssistantHandler({ queryProducts, fetchImpl = fetch, env =
         },
         body: JSON.stringify({
           model: env.AI_MODEL,
-          response_format: { type: 'json_object' },
           messages: [
             {
               role: 'system',
@@ -49,23 +118,15 @@ export function createAssistantHandler({ queryProducts, fetchImpl = fetch, env =
       }
 
       const payload = await response.json();
-      const content = payload.choices?.[0]?.message?.content;
-      if (typeof content !== 'string' || !content.trim()) {
-        return res.status(502).json({ error: 'Le service de conseil a renvoyé une réponse invalide.' });
-      }
-      let selection;
-      try {
-        selection = JSON.parse(content);
-      } catch {
-        return res.status(502).json({ error: 'Le service de conseil a renvoyé une réponse invalide.' });
-      }
-      if (!selection || typeof selection !== 'object' || Array.isArray(selection) ||
-          Object.keys(selection).length !== 1 || !Array.isArray(selection.product_ids) || selection.product_ids.length > 3 ||
-          selection.product_ids.some((id) => typeof id !== 'string' || !products.some((product) => product.id === id))) {
-        return res.status(502).json({ error: 'Le service de conseil a renvoyé une réponse invalide.' });
-      }
-
-      const selectedProducts = [...new Set(selection.product_ids)]
+      const rawContent = payload.choices?.[0]?.message?.content;
+      const content = typeof rawContent === 'string'
+        ? rawContent
+        : Array.isArray(rawContent)
+          ? rawContent.map((part) => typeof part?.text === 'string' ? part.text : '').join('\n')
+          : '';
+      const parsedIds = content.trim() ? findProductIds(content, products) : null;
+      const productIds = parsedIds?.length ? parsedIds : findProductsFromQuestion(question, products);
+      const selectedProducts = [...new Set(productIds)]
         .map((id) => products.find((product) => product.id === id));
       if (selectedProducts.length === 0) {
         return res.json({ answer: 'Je n’ai pas trouvé de produit correspondant dans le catalogue. Contactez la boutique pour un conseil.' });
