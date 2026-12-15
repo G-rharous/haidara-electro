@@ -6,11 +6,11 @@ import { afterEach, test } from 'node:test';
 import { createAssistantHandler } from '../assistant.mjs';
 
 const catalog = [
-  { name: 'Tecno T528 New', description: 'Écran 3.0", Type-C, 50 jours standby.', price_xof: null, stock: 0 },
-  { name: 'Écouteurs HEPU', description: 'Sans fil, Hi-Fi, OWS, modèle HP-1682.', price_xof: null, stock: 0 },
-  { name: 'Pro 6', description: 'Écouteurs sans fil, plusieurs couleurs, réduction de bruit.', price_xof: null, stock: 0 },
-  { name: 'AMAYA PD 35W', description: 'Chargeur rapide + câble Type-C, 365 jours garantie.', price_xof: null, stock: 0 },
-  { name: 'Chargeur Samsung Adaptive', description: 'Charge rapide + câble micro-USB / USB-C.', price_xof: null, stock: 0 }
+  { id: 'tecno-t528-new', name: 'Tecno T528 New', description: 'Écran 3.0", Type-C, 50 jours standby.', price_xof: null, stock: 0 },
+  { id: 'ecouteurs-hepu', name: 'Écouteurs HEPU', description: 'Sans fil, Hi-Fi, OWS, modèle HP-1682.', price_xof: null, stock: 0 },
+  { id: 'pro-6', name: 'Pro 6', description: 'Écouteurs sans fil, plusieurs couleurs, réduction de bruit.', price_xof: null, stock: 0 },
+  { id: 'amaya-pd-35w', name: 'AMAYA PD 35W', description: 'Chargeur rapide + câble Type-C, 365 jours garantie.', price_xof: null, stock: 0 },
+  { id: 'chargeur-samsung-adaptive', name: 'Chargeur Samsung Adaptive', description: 'Charge rapide + câble micro-USB / USB-C.', price_xof: null, stock: 0 }
 ];
 const env = {
   AI_API_URL: 'https://provider.example/v1/chat/completions',
@@ -26,11 +26,11 @@ afterEach(async () => {
   openServers.clear();
 });
 
-async function createTestServer({ fetchImpl, settings = env } = {}) {
+async function createTestServer({ fetchImpl, settings = env, products = catalog } = {}) {
   const app = express();
   app.use(express.json());
   app.post('/api/assistant', createAssistantHandler({
-    queryProducts: async () => catalog,
+    queryProducts: async () => products,
     fetchImpl,
     env: settings
   }));
@@ -43,19 +43,23 @@ async function createTestServer({ fetchImpl, settings = env } = {}) {
 const examples = [
   {
     question: 'Quel téléphone possède une bonne autonomie ?',
-    answer: 'Le Tecno T528 New annonce 50 jours en veille. Son autonomie réelle dépend de l’usage.'
+    productIds: ['tecno-t528-new'],
+    answer: 'Tecno T528 New — Écran 3.0", Type-C, 50 jours standby. Prix non renseigné ; indisponible (stock nul).'
   },
   {
     question: 'Quels écouteurs Bluetooth proposez-vous ?',
-    answer: 'Les Écouteurs HEPU et les Pro 6 sont sans fil.'
+    productIds: ['ecouteurs-hepu', 'pro-6'],
+    answer: 'Écouteurs HEPU — Sans fil, Hi-Fi, OWS, modèle HP-1682. Prix non renseigné ; indisponible (stock nul). Pro 6 — Écouteurs sans fil, plusieurs couleurs, réduction de bruit. Prix non renseigné ; indisponible (stock nul).'
   },
   {
     question: 'Quel chargeur convient à mon téléphone ?',
-    answer: 'L’AMAYA PD 35W inclut un câble Type-C. Indiquez le modèle du téléphone pour confirmer la compatibilité.'
+    productIds: ['amaya-pd-35w'],
+    answer: 'AMAYA PD 35W — Chargeur rapide + câble Type-C, 365 jours garantie. Prix non renseigné ; indisponible (stock nul). Pour confirmer la compatibilité, indiquez le modèle de votre téléphone à la boutique.'
   },
   {
     question: 'Quels sont vos prix ?',
-    answer: 'Les prix ne sont pas renseignés dans le catalogue. Merci de les confirmer auprès de la boutique.'
+    productIds: [],
+    answer: 'Les prix ne sont pas encore renseignés dans le catalogue. Veuillez les confirmer auprès de la boutique.'
   }
 ];
 
@@ -72,7 +76,7 @@ test('les exemples du catalogue de test correspondent aux fiches du site', async
   }
 });
 
-for (const { question, answer } of examples) {
+for (const { question, answer, productIds } of examples.slice(0, 3)) {
   test(`répond à la question catalogue sans ajouter de prix: ${question}`, async () => {
     let providerRequest;
     const url = await createTestServer({
@@ -80,7 +84,7 @@ for (const { question, answer } of examples) {
         assert.equal(target, env.AI_API_URL);
         assert.equal(options.headers.Authorization, `Bearer ${env.AI_API_KEY}`);
         providerRequest = JSON.parse(options.body);
-        return Response.json({ choices: [{ message: { content: answer } }] });
+        return Response.json({ choices: [{ message: { content: JSON.stringify({ product_ids: productIds }) } }] });
       }
     });
 
@@ -95,17 +99,47 @@ for (const { question, answer } of examples) {
     assert.deepEqual(payload, { answer });
     assert.equal(providerRequest.model, env.AI_MODEL);
     assert.equal(providerRequest.messages[1].content, question);
+    assert.deepEqual(providerRequest.response_format, { type: 'json_object' });
     const grounding = providerRequest.messages[0].content;
-    assert.match(grounding, /Tecno T528 New/);
-    assert.match(grounding, /50 jours standby/);
-    assert.match(grounding, /Écouteurs HEPU/);
-    assert.match(grounding, /AMAYA PD 35W/);
+    for (const product of catalog) assert.ok(grounding.includes(product.name));
     assert.match(grounding, /price_xof":null/);
     assert.match(grounding, /stock":0/);
-    assert.match(grounding, /ne prétends jamais qu’un produit, un prix ou un stock existe si le catalogue ne le confirme pas/);
+    assert.match(grounding, /N’invente jamais d’identifiant/);
     assert.doesNotMatch(JSON.stringify(payload), /test-key-not-a-credential/);
   });
 }
+
+test('répond aux questions de prix depuis le catalogue sans appeler le fournisseur', async () => {
+  const url = await createTestServer({
+    fetchImpl: async () => assert.fail('Le fournisseur ne doit pas être appelé pour les prix.')
+  });
+  const response = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ question: examples[3].question })
+  });
+
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), { answer: examples[3].answer });
+});
+
+test('ne donne que les prix renseignés dans le catalogue', async () => {
+  const products = catalog.map((product) => product.id === 'amaya-pd-35w'
+    ? { ...product, price_xof: 12500, stock: 4 }
+    : product);
+  const url = await createTestServer({
+    products,
+    fetchImpl: async () => assert.fail('Le fournisseur ne doit pas être appelé pour les prix.')
+  });
+  const response = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ question: examples[3].question })
+  });
+
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), { answer: 'Prix renseignés : AMAYA PD 35W : 12 500 F CFA.' });
+});
 
 test('refuse une question vide ou trop longue sans contacter le fournisseur', async () => {
   let providerCalled = false;
@@ -155,4 +189,20 @@ test('indique quand la configuration IA est incomplète', async () => {
 
   assert.equal(response.status, 503);
   assert.deepEqual(await response.json(), { error: 'Assistant IA non configuré.' });
+});
+
+test('rejette un identifiant produit inventé par le fournisseur', async () => {
+  const url = await createTestServer({
+    fetchImpl: async () => Response.json({
+      choices: [{ message: { content: JSON.stringify({ product_ids: ['produit-inexistant'] }) } }]
+    })
+  });
+  const response = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ question: examples[0].question })
+  });
+
+  assert.equal(response.status, 502);
+  assert.deepEqual(await response.json(), { error: 'Le service de conseil a renvoyé une réponse invalide.' });
 });

@@ -226,7 +226,7 @@ app.post('/api/orders', rateLimit(12, 'une minute'), async (req, res) => {
 app.post('/api/assistant', rateLimit(10, 'une minute'), createAssistantHandler({
   queryProducts: async () => {
     const { rows } = await pool.query(
-      'SELECT name, description, price_xof, stock FROM products WHERE active = TRUE ORDER BY name LIMIT 100'
+      'SELECT id, name, description, price_xof, stock FROM products WHERE active = TRUE ORDER BY name LIMIT 100'
     );
     return rows;
   }
