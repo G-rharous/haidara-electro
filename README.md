@@ -1,2 +1,20 @@
-# haidara-electro
-Site vitrine Haidara Electro
+# Haidara-Electro
+
+Site vitrine de Haidara-Electro, boutique de téléphones et accessoires à
+Gourma-Rharous. Le site statique est publié avec GitHub Pages et les commandes
+peuvent être envoyées sur WhatsApp.
+
+## Publication du site
+
+Le workflow `.github/workflows/pages.yml` déploie automatiquement le contenu
+du dépôt sur GitHub Pages à chaque mise à jour de `main`. L’adresse du site est
+`https://g-rharous.github.io/haidara-electro/`.
+
+## API facultative
+
+Le catalogue dynamique, les avis, les commandes et l’administration nécessitent
+l’API Node.js du dossier `api/`, une base PostgreSQL et un hébergement distinct
+(par exemple Render). Suivez [`api/README.md`](api/README.md) pour le
+déploiement et la configuration. L’URL de l’API se définit dans la balise
+`api-base-url` de `index.html`. Ne publiez jamais de fichier `.env` ou de
+secrets.

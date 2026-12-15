@@ -1,0 +1,35 @@
+.feature-toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 24px}
+.feature-toolbar input{flex:1 1 240px;min-height:46px;padding:0 14px;border:1px solid #d0d5dd;border-radius:10px;font:inherit}
+.feature-button,.product-actions button{min-height:42px;padding:9px 13px;border:1px solid #e3e7ed;border-radius:10px;background:#fff;color:#101a2b;font:600 14px Figtree,system-ui,sans-serif;cursor:pointer}
+.feature-button:hover,.product-actions button:hover{border-color:#f26a1b;color:#c94c08}
+.product-actions{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 0}
+.product-actions button{min-height:36px;padding:7px 9px;font-size:12px}
+.product-meta{margin:8px 2px 0;color:#475467;font-size:13px;font-weight:600}
+.product-meta--unavailable{color:#b54708}
+.feature-overlay{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:16px;background:rgba(16,26,43,.56)}
+.feature-panel{width:min(100%,620px);max-height:min(86vh,800px);overflow:auto;padding:24px;border-radius:18px;background:#fff;box-shadow:0 24px 80px rgba(0,0,0,.24)}
+.feature-panel h2{margin:0 0 16px;font-size:25px}
+.feature-panel p{line-height:1.55}
+.feature-panel__top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.feature-panel__close{width:40px;height:40px;border:0;border-radius:50%;background:#f2f4f7;font-size:22px;cursor:pointer}
+.feature-list{display:grid;gap:10px;margin:16px 0}
+.feature-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid #eaecf0;border-radius:12px}
+.feature-row__name{font-weight:700}
+.feature-form{display:grid;gap:12px;margin-top:16px}
+.feature-form label{display:grid;gap:6px;color:#344054;font-size:14px;font-weight:600}
+.feature-form input,.feature-form select,.feature-form textarea{width:100%;min-height:42px;padding:9px 11px;border:1px solid #d0d5dd;border-radius:9px;font:inherit}
+.feature-form textarea{min-height:88px;resize:vertical}
+.feature-form button,.feature-primary{min-height:44px;padding:10px 14px;border:0;border-radius:10px;background:#f26a1b;color:#fff;font:700 14px Figtree,system-ui,sans-serif;cursor:pointer}
+.feature-error{color:#b42318}
+.feature-success{color:#067647}
+.feature-muted{color:#667085}
+.feature-product-image{width:42px;height:42px;object-fit:contain;border-radius:8px;background:#f4f6fa}
+.admin-product{display:grid;grid-template-columns:42px minmax(100px,1fr) 100px 90px auto;align-items:center;gap:8px}
+.admin-product input{min-width:0;width:100%;height:38px;border:1px solid #d0d5dd;border-radius:7px;padding:6px}
+@media(max-width:600px){
+  .feature-panel{padding:18px}
+  .feature-toolbar{gap:8px}
+  .feature-button{flex:1}
+  .admin-product{grid-template-columns:36px minmax(90px,1fr) 80px 70px}
+  .admin-product button{grid-column:2/-1}
+}

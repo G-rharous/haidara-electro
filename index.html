@@ -1,0 +1,794 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F26A1B">
+<meta name="description" content="Haidara-Electro – Téléphones feature Tecno & itel, chargeurs, câbles, protections et accessoires à Gourma-Rharous. Commandez via WhatsApp.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Haidara-Electro">
+<meta name="api-base-url" content="">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="stylesheet" href="./features.css">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<title>Haidara-Electro</title>
+</head>
+<body>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:104px}
+body{margin:0;background:#f4f6fa;color:#101a2b}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid #f26a1b;outline-offset:4px}
+body>div{min-height:100vh}
+header{position:sticky;top:0;z-index:20;max-width:none!important;padding:14px max(20px,calc((100vw - 1200px)/2))!important;flex-wrap:nowrap!important;gap:32px!important;border-bottom:1px solid rgba(16,26,43,.08)!important;background:rgba(255,255,255,.94);backdrop-filter:blur(16px)}
+header>a:first-child{display:inline-flex;align-items:center;gap:10px;color:#101a2b;font-size:23px!important;letter-spacing:-.7px}
+header>a:first-child::before{content:"A";display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#f26a1b;color:#fff;font-size:21px}
+.nav{display:flex;align-items:center;gap:8px!important;font-size:15px}
+.nav a{padding:10px 14px;border-radius:999px;text-decoration:none;transition:background .2s ease,color .2s ease}
+.nav a:hover,.nav a:focus-visible{background:#fff1e8;color:#c94c08}
+.hero{position:relative;isolation:isolate;min-height:clamp(500px,58vw,680px);display:flex;align-items:center;padding:56px 32px;background-image:linear-gradient(90deg,rgba(8,18,34,.12),rgba(8,18,34,.06) 48%,rgba(8,18,34,.78)),url(./assets/038277f5c81df83b7967fc750207ce23.jpg);background-size:cover;background-position:center 36%;overflow:hidden}
+.hero::after{position:absolute;z-index:-1;right:-8vw;bottom:-26vw;width:48vw;height:48vw;border:1px solid rgba(255,255,255,.22);border-radius:50%;content:"";box-shadow:0 0 0 56px rgba(255,255,255,.04),0 0 0 112px rgba(255,255,255,.03)}
+.hero-panel{display:grid;grid-template-columns:minmax(0,1fr);justify-items:end;max-width:1200px;width:100%;margin:0 auto}
+.hero-card{grid-area:1/1;width:min(100%,560px);box-sizing:border-box;padding:clamp(30px,5vw,64px);border-left:5px solid #f26a1b;border-radius:0 22px 22px 0;background:rgba(12,25,45,.88);color:#fff;backdrop-filter:blur(12px);overflow-wrap:anywhere;box-shadow:0 24px 80px rgba(0,0,0,.2);animation:hero-enter .7s ease-out both}
+.hero-card--copy{display:none}
+.hero-card h1{margin:0 0 20px;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(38px,5vw,64px);line-height:.98;letter-spacing:-2px}
+.hero-brand{display:block;margin-bottom:10px;color:#ff985d;font-size:13px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase}
+.hero-card p{margin:0 0 32px;color:rgba(255,255,255,.84);font-size:clamp(16px,1.5vw,19px);line-height:1.7}
+.hero-card a{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:14px 24px;border-radius:12px;background:#f26a1b;color:#fff;font-weight:700;text-decoration:none;box-shadow:0 10px 24px rgba(242,106,27,.24);transition:transform .2s ease,background .2s ease,box-shadow .2s ease}
+.hero-card a:hover{transform:translateY(-2px);background:#ff8138;box-shadow:0 14px 28px rgba(242,106,27,.34)}
+#produits{max-width:1280px;margin:0 auto;padding:96px 32px 112px}
+#produits>h2{margin-bottom:16px!important;font-size:clamp(34px,4vw,48px)!important;letter-spacing:-1.5px}
+#produits>h2::before{display:block;margin-bottom:12px;color:#e65d12;font-family:Figtree,system-ui,sans-serif;font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;content:"La sélection Aidara"}
+#produits>p{margin-bottom:44px!important;color:#667085;line-height:1.75}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px}
+.cards article{min-width:0;border:1px solid #e8ebf0;border-radius:18px;background:#fff;overflow:hidden;overflow-wrap:anywhere;box-shadow:0 4px 16px rgba(16,26,43,.035);transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.cards article:hover,.cards article:focus-within{transform:translateY(-6px);border-color:#f5c7aa;box-shadow:0 18px 38px rgba(16,26,43,.12)}
+.cards article a{display:flex;height:100%;flex-direction:column;padding:14px 14px 16px;text-decoration:none;color:inherit}
+.cards article a>div{aspect-ratio:1/1!important;border-radius:12px!important;background:#f4f6fa!important}
+.cards article img{transition:transform .35s ease}
+.cards article:hover img,.cards article:focus-within img{transform:scale(1.055)}
+.cards article h3{margin:17px 2px 6px!important;font-size:19px!important;line-height:1.25;letter-spacing:-.3px}
+.cards article p{margin:0 2px 18px!important;color:#667085!important;font-size:14px;line-height:1.55}
+.cards article a::after{display:flex;align-items:center;justify-content:center;min-height:42px;margin-top:auto;border-radius:10px;background:#fff1e8;color:#c94c08;font-size:13px;font-weight:700;content:"Commander sur WhatsApp  ↗";transition:background .2s ease,color .2s ease}
+.cards article a:hover::after,.cards article a:focus-visible::after{background:#f26a1b;color:#fff}
+.points{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+section[style*="background:#101A2B"]{padding:84px max(24px,calc((100vw - 1200px)/2))!important;background:linear-gradient(130deg,#101a2b,#172943)!important}
+section[style*="background:#101A2B"] h2{max-width:620px;margin-bottom:36px!important;font-size:clamp(34px,4vw,48px)!important;letter-spacing:-1.4px}
+.points>div{padding:24px;border:1px solid rgba(255,255,255,.12);border-radius:16px;background:rgba(255,255,255,.045)}
+.points h3{color:#ff985d}
+.points p{font-size:15px;line-height:1.7}
+footer{max-width:1200px!important;padding:64px 32px 40px!important}
+footer h2{font-size:30px!important}
+footer>div:first-child p{color:#475467}
+footer>div:last-child a{color:#344054;text-decoration:none;transition:color .2s ease}
+footer>div:last-child a:hover{color:#e65d12}
+#mentions{max-width:1200px!important;padding:0 32px 64px!important}
+.whatsapp-float{position:fixed;right:calc(18px + env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));z-index:40;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 20px;border:1px solid rgba(255,255,255,.2);border-radius:999px;background:#25d366;color:#fff;font-size:14px;font-weight:700;text-decoration:none;box-shadow:0 10px 28px rgba(13,91,48,.3);transition:transform .2s ease,background .2s ease,box-shadow .2s ease;animation:whatsapp-enter .45s .2s ease-out both}
+.whatsapp-float:hover{transform:translateY(-3px);background:#1fb95a;box-shadow:0 14px 32px rgba(13,91,48,.36)}
+.whatsapp-float:focus-visible{outline-color:#101a2b}
+.whatsapp-float svg{width:25px;height:25px;flex:none}
+@keyframes hero-enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes whatsapp-enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:760px){
+  html{scroll-padding-top:120px}
+  header{flex-wrap:wrap!important;gap:8px!important;padding:12px 18px!important}
+  header>a:first-child{font-size:21px!important}
+  header>a:first-child::before{width:34px;height:34px}
+  .nav{width:100%;flex-wrap:wrap;justify-content:space-between;gap:4px!important;overflow:visible;overscroll-behavior-x:contain;scrollbar-width:none}
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{flex:0 0 auto;padding:8px 11px;font-size:14px}
+  .hero{min-height:520px;align-items:flex-end;padding:24px 16px 28px;background-size:cover;background-position:50% 18%}
+  .hero-panel{justify-items:stretch}
+  .hero-card{padding:28px 22px;border-radius:0 18px 18px 0}
+  .hero-card p{display:none}
+  .hero-card h1{margin-bottom:14px;font-size:clamp(38px,11vw,56px);letter-spacing:-1.5px}
+  .hero-card p{margin-bottom:22px;font-size:15px;line-height:1.6}
+  .hero-card a{min-height:48px;padding:12px 18px;font-size:15px}
+  #produits{padding:64px 16px 76px}
+  #produits>p{margin-bottom:30px!important;font-size:15px}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .cards article{border-radius:14px}
+  .cards article a{padding:9px 9px 11px}
+  .cards article a>div{border-radius:9px!important}
+  .cards article h3{margin:12px 1px 5px!important;font-size:16px!important}
+  .cards article p{margin:0 1px 12px!important;font-size:12px;line-height:1.45}
+  .cards article a::after{min-height:36px;border-radius:8px;font-size:11px}
+  section[style*="background:#101A2B"]{padding:60px 18px!important}
+  section[style*="background:#101A2B"] h2{margin-bottom:26px!important}
+  .points{grid-template-columns:1fr;gap:12px}
+  .points>div{padding:20px}
+  footer{padding:48px 18px 32px!important}
+  #mentions{padding:0 18px 48px!important}
+  .whatsapp-float{width:58px;height:58px;min-height:58px;padding:0}
+  .whatsapp-float svg{width:27px;height:27px}
+  .whatsapp-float__label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;clip-path:inset(50%)}
+}
+@media(max-width:360px){
+  .nav a{padding:7px 9px;font-size:13px}
+  .cards{gap:9px}
+  .cards article h3{font-size:15px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+<div style="width:100%;box-sizing:border-box;font-family:Figtree,system-ui,sans-serif;color:#101A2B;background:#F5F6F8;font-size:17px;line-height:1.6">
+
+<header style="max-width:1120px;margin:0 auto;padding:24px 32px;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;border-bottom:1px solid #D0D5DD">
+<a href="#" style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:24px;text-decoration:none">Haidara-Electro</a>
+<nav class="nav" style="display:flex;gap:28px;font-weight:600">
+<a href="#produits">Téléphones</a>
+<a href="#produits">Écouteurs</a>
+<a href="#produits">Coques</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+
+<section class="hero">
+<div class="hero-panel">
+<div class="hero-card hero-card--copy" aria-hidden="true" inert>
+<span class="hero-brand">Haidara-Electro</span>
+<h1>Téléphones &amp; accessoires</h1>
+<p>Feature phones Tecno &amp; itel, écouteurs, clés USB, cartes mémoire, coques et protections. Commandez par téléphone au 91231029, puis retirez en boutique ou faites-vous livrer à Gourma-Rharous (région de Tombouctou).</p>
+<a href="#produits">Voir les produits</a>
+</div>
+<div class="hero-card">
+<span class="hero-brand">Haidara-Electro</span>
+<h1>Téléphones &amp; accessoires</h1>
+<p>Feature phones Tecno &amp; itel, écouteurs, clés USB, cartes mémoire, coques et protections. Commandez par téléphone au 91231029, puis retirez en boutique ou faites-vous livrer à Gourma-Rharous (région de Tombouctou).</p>
+<a href="#produits">Voir les produits</a>
+</div>
+</div>
+</section>
+
+<section id="produits">
+<h2 style="margin:0 0 12px;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:40px;line-height:1.1">Nos produits</h2>
+<p style="margin:0 0 48px;max-width:60ch">Cliquez sur un produit pour commander directement via WhatsApp. Vous pouvez aussi appeler le 91231029. Un doute sur la compatibilité ? Écrivez-nous sur WhatsApp avant d'acheter.</p>
+
+<div class="cards">
+
+<article>
+<a href="https://wa.me/22391231029?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20le%20produit%20%3A%20Tecno%20T354.%20Est-il%20disponible%20%3F" target="_blank" rel="noopener noreferrer">
+<div style="width:100%;aspect-ratio:4 / 3;overflow:hidden;border-radius:8px;background:#F5F6F8">
+<img src="./assets/1000075187.jpg" alt="Tecno T354" style="width:100%;height:100%;object-fit:contain;display:block">
+</div>
+<h3 style="margin:20px 0 8px;font-size:22px;font-family:'Bricolage Grotesque',sans-serif">Tecno T354</h3>
+<p style="margin:0;color:#475467">3 SIM, batterie 2500 mAh, écran 2.0".</p>
+</a>
+</article>
+
+<article>
+<a href="https://wa.me/22391231029?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20le%20produit%20%3A%20T%C3%A9l%C3%A9phones%20feature.%20Est-il%20disponible%20%3F" target="_blank" rel="noopener noreferrer">
+<div style="width:100%;aspect-ratio:4 / 3;overflow:hidden;border-radius:8px;background:#F5F6F8">
+<img src="./assets/1000075190.jpg" alt="Tecno feature phone" style="width:100%;height:100%;object-fit:contain;display:block">
+</div>
+<h3 style="margin:20px 0 8px;font-size:22px;font-family:'Bricolage Grotesque',sans-serif">Téléphones feature</h3>
+<p style="margin:0;color:#475467">Tecno et itel – modèles robustes et autonomes.</p>
+</a>
+</article>
+
+<article>
+<a href="https://wa.me/22391231029?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20le%20produit%20%3A%20Tecno%20T372%20%2F%20K59.%20Est-il%20disponible%20%3F" target="_blank" rel="noopener noreferrer">
+<div style="width:100%;aspect-ratio:4 / 3;overflow:hidden;border-radius:8px;background:#F5F6F8">
+<img src="./assets/1000075192.jpg" alt="Tecno T372 / K59" style="width:100%;height:100%;object-fit:contain;display:block">
+</div>
+<h3 style="margin:20px 0 8px;font-size:22px;font-family:'Bricolage Grotesque',sans-serif">Tecno T372 / K59</h3>
+<p style="margin:0;color:#475467">Triple SIM, batterie 1250 mAh, écran 2.4".</p>
+</a>
+</article>
+
+<article>
+<a href="https://wa.me/22391231029?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20le%20produit%20%3A%20Tecno%20S302.%20Est-il%20disponible%20%3F" target="_blank" rel="noopener noreferrer">
+<div style="width:100%;aspect-ratio:4 / 3;overflow:hidden;border-radius:8px;background:#F5F6F8">
+<img src="./assets/1000075191.jpg" alt="Tecno S302" style="width:100%;height:100%;object-fit:contain;display:block">
+</div>
+<h3 style="margin:20px 0 8px;font-size:22px;font-family:'Bricolage Grotesque',sans-serif">Tecno S302</h3>
+<p style="margin:0;color:#475467">Écran 3.0", Dual SIM, design moderne.</p>
+</a>
+</article>
+
+<article>
+<a href="https://wa.me/22391231029?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20le%20produit%20%3A%20Tecno%20T528.%20Est-il%20disponible%20%3F" target="_blank" rel="noopener noreferrer">
+<div style="width:100%;aspect-ratio:4 / 3;overflow:hidden;border-radius:8px;background:#F5F6F8">
+<img src="./assets/1000075194.jpg" alt="Tecno T528" style="width:100%;height:100%;object-fit:contain;display:block">
+</div>
+<h3 style="margin:20px 0 8px;font-size:22px;font-family:'Bricolage Grotesque',sans-serif">Tecno T528</h3>
+<p style="margin:0;color:#475467">50 jours de standby, haut-parleur puissant.</p>
+</a>
+</article>
+
+<article>
+<a href="https://wa.me/22391231029?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20le%20produit%20%3A%20Tecno%20T528%20New.%20Est-il%20disponible%20%3F" target="_blank" rel="noopener noreferrer">
+<div style="width:100%;aspect-ratio:4 / 3;overflow:hidden;border-radius:8px;background:#F5F6F8">
+<img src="./assets/1000075195.jpg" alt="Tecno T528 New" style="width:100%;height:100%;object-fit:contain;display:block">
+</div>
+<h3 style="margin:20px 0 8px;font-size:22px;font-family:'Bricolage Grotesque',sans-serif">Tecno T528 New</h3>
+<p style="margin:0;color:#475467">Écran 3.0", Type-C, 50 jours standby.</p>
+</a>
+</article>
+
+<article>
+<a href="https://wa.me/22391231029?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20le%20produit%20%3A%20itel%20it5606.%20Est-il%20disponible%20%3F" target="_blank" rel="noopener noreferrer">
+<div style="width:100%;aspect-ratio:4 / 3;overflow:hidden;border-radius:8px;background:#F5F6F8">
+<img src="./assets/1000075196.jpg" alt="itel it5606" style="width:100%;height:100%;object-fit:contain;display:block">
+</div>
+<h3 style="margin:20px 0 8px;font-size:22px;font-family:'Bricolage Grotesque',sans-serif">itel it5606</h3>
+<p style="margin:0;color:#475467">Batterie 2500 mAh, garantie 24 mois.</p>
+</a>
+</article>
+
+<article>
+<a href="https://wa.me/22391231029?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20le%20produit%20%3A%20itel%20it2160%20NEW.%20Est-il%20disponible%20%3F" target="_blank" rel="noopener noreferrer">
+<div style="width:100%;aspect-ratio:4 / 3;overflow:hidden;border-radius:8px;background:#F5F6F8">
+<img src="./assets/1000075197.jpg" alt="itel it2160" style="width:100%;height:100%;object-fit:contain;display:block">
+</div>
+<h3 style="margin:20px 0 8px;font-size:22px;font-family:'Bricolage Grotesque',sans-serif">itel it2160 NEW</h3>
+<p style="margin:0;color:#475467">3 SIM, Opera Mini, 2000 contacts, 22 jours standby.</p>
+</a>
+</article>
+
+<article>
+<a href="https://wa.me/22391231029?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20le%20produit%20%3A%20%C3%89couteurs%20HEPU.%20Est-il%20disponible%20%3F" target="_blank" rel="noopener noreferrer">
+<div style="width:100%;aspect-ratio:4 / 3;overflow:hidden;border-radius:8px;background:#F5F6F8">
+<img src="./assets/1000075198.jpg" alt="HEPU Wireless earbuds" style="width:100%;height:100%;object-fit:contain;display:block">
+</div>
+<h3 style="margin:20px 0 8px;font-size:22px;font-family:'Bricolage Grotesque',sans-serif">Écouteurs HEPU</h3>
+<p style="margin:0;color:#475467">Sans fil, Hi-Fi, OWS, modèle HP-1682.</p>
+</a>
+</article>
+
+<article>
+<a href="https://wa.me/22391231029?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20le%20produit%20%3A%20Pro%208Plus.%20Est-il%20disponible%20%3F" target="_blank" rel="noopener noreferrer">
+<div style="width:100%;aspect-ratio:4 / 3;overflow:hidden;border-radius:8px;background:#F5F6F8">
+<img src="./assets/1000075200.jpg" alt="Pro 8Plus earbuds" style="width:100%;height:100%;object-fit:contain;display:block">
+</div>
+<h3 style="margin:20px 0 8px;font-size:22px;font-family:'Bricolage Grotesque',sans-serif">Pro 8Plus</h3>
+<p style="margin:0;color:#475467">Écouteurs stéréo sans fil, écran de charge.</p>
+</a>
+</article>
+
+<article>
+<a href="https://wa.me/22391231029?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20le%20produit%20%3A%20%C3%89couteurs%20oreillettes.%20Est-il%20disponible%20%3F" target="_blank" rel="noopener noreferrer">
+<div style="width:100%;aspect-ratio:4 / 3;overflow:hidden;border-radius:8px;background:#F5F6F8">
+<img src="./assets/1000075199.jpg" alt="Écouteurs oreillettes" style="width:100%;height:100%;object-fit:contain;display:block">
+</div>
+<h3 style="margin:20px 0 8px;font-size:22px;font-family:'Bricolage Grotesque',sans-serif">Écouteurs oreillettes</h3>
+<p style="margin:0;color:#475467">Design open-ear, confortable et stable.</p>
+</a>
+</article>
+
+<article>
+<a href="https://wa.me/22391231029?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20le%20produit%20%3A%20Cl%C3%A9%20USB%20SanDisk%2016%20Go.%20Est-il%20disponible%20%3F" target="_blank" rel="noopener noreferrer">
+<div style="width:100%;aspect-ratio:4 / 3;overflow:hidden;border-radius:8px;background:#F5F6F8">
+<img src="./assets/1000075189.jpg" alt="SanDisk Cruzer Blade 16GB" style="width:100%;height:100%;object-fit:contain;display:block">
+</div>
+<h3 style="margin:20px 0 8px;font-size:22px;font-family:'Bricolage Grotesque',sans-serif">Clé USB SanDisk 16 Go</h3>
+<p style="margin:0;color:#475467">USB 2.0, compacte et fiable.</p>
+</a>
+</article>
+
+<article>
+<a href="https://wa.me/22391231029?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20le%20produit%20%3A%20Carte%20microSD%2032%20Go.%20Est-il%20disponible%20%3F" target="_blank" rel="noopener noreferrer">
+<div style="width:100%;aspect-ratio:4 / 3;overflow:hidden;border-radius:8px;background:#F5F6F8">
+<img src="./assets/1000075188.jpg" alt="microSD DAKEWEI 32GB" style="width:100%;height:100%;object-fit:contain;display:block">
+</div>
+<h3 style="margin:20px 0 8px;font-size:22px;font-family:'Bricolage Grotesque',sans-serif">Carte microSD 32 Go</h3>
+<p style="margin:0;color:#475467">DAKEWEI UHS-I Class 10 + adaptateur.</p>
+</a>
+</article>
+
+<article>
+<a href="https://wa.me/22391231029?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20le%20produit%20%3A%20Protection%20cam%C3%A9ra.%20Est-il%20disponible%20%3F" target="_blank" rel="noopener noreferrer">
+<div style="width:100%;aspect-ratio:4 / 3;overflow:hidden;border-radius:8px;background:#F5F6F8">
+<img src="./assets/1000075201.jpg" alt="Protection caméra" style="width:100%;height:100%;object-fit:contain;display:block">
+</div>
+<h3 style="margin:20px 0 8px;font-size:22px;font-family:'Bricolage Grotesque',sans-serif">Protection caméra</h3>
+<p style="margin:0;color:#475467">Verre 9H pour iPhone 15 / 15 Plus.</p>
+</a>
+</article>
+
+<article>
+<a href="https://wa.me/22391231029?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20le%20produit%20%3A%20Protection%20cam%C3%A9ra%20strass.%20Est-il%20disponible%20%3F" target="_blank" rel="noopener noreferrer">
+<div style="width:100%;aspect-ratio:4 / 3;overflow:hidden;border-radius:8px;background:#F5F6F8">
+<img src="./assets/1000075202.jpg" alt="Protection caméra strass" style="width:100%;height:100%;object-fit:contain;display:block">
+</div>
+<h3 style="margin:20px 0 8px;font-size:22px;font-family:'Bricolage Grotesque',sans-serif">Protection caméra strass</h3>
+<p style="margin:0;color:#475467">Pour iPhone 13 / 13 Pro – style et protection.</p>
+</a>
+</article>
+
+<article>
+<a href="https://wa.me/22391231029?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20le%20produit%20%3A%20Coques%20paillettes.%20Est-il%20disponible%20%3F" target="_blank" rel="noopener noreferrer">
+<div style="width:100%;aspect-ratio:4 / 3;overflow:hidden;border-radius:8px;background:#F5F6F8">
+<img src="./assets/1000075203.jpg" alt="Coques paillettes" style="width:100%;height:100%;object-fit:contain;display:block">
+</div>
+<h3 style="margin:20px 0 8px;font-size:22px;font-family:'Bricolage Grotesque',sans-serif">Coques paillettes</h3>
+<p style="margin:0;color:#475467">Design ourson / cœur, plusieurs couleurs.</p>
+</a>
+</article>
+
+<article>
+<a href="https://wa.me/22391231029?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20le%20produit%20%3A%20Coques%20papillon.%20Est-il%20disponible%20%3F" target="_blank" rel="noopener noreferrer">
+<div style="width:100%;aspect-ratio:4 / 3;overflow:hidden;border-radius:8px;background:#F5F6F8">
+<img src="./assets/1000075204.jpg" alt="Coques papillon" style="width:100%;height:100%;object-fit:contain;display:block">
+</div>
+<h3 style="margin:20px 0 8px;font-size:22px;font-family:'Bricolage Grotesque',sans-serif">Coques papillon</h3>
+<p style="margin:0;color:#475467">Avec lanière, strass et paillettes.</p>
+</a>
+</article>
+
+<article>
+<a href="https://wa.me/22391231029?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20le%20produit%20%3A%20Coques%20Smile.%20Est-il%20disponible%20%3F" target="_blank" rel="noopener noreferrer">
+<div style="width:100%;aspect-ratio:4 / 3;overflow:hidden;border-radius:8px;background:#F5F6F8">
+<img src="./assets/1000075205.jpg" alt="Coques smile" style="width:100%;height:100%;object-fit:contain;display:block">
+</div>
+<h3 style="margin:20px 0 8px;font-size:22px;font-family:'Bricolage Grotesque',sans-serif">Coques Smile</h3>
+<p style="margin:0;color:#475467">Avec charm papillon et perles – fun et colorées.</p>
+</a>
+</article>
+
+<article>
+<a href="https://wa.me/22391231029?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20le%20produit%20%3A%20%C3%89couteurs%20WATI%20W-27.%20Est-il%20disponible%20%3F" target="_blank" rel="noopener noreferrer">
+<div style="width:100%;aspect-ratio:4 / 3;overflow:hidden;border-radius:8px;background:#F5F6F8">
+<img src="./assets/1000075211.jpg" alt="WATI W-27 écouteurs filaires" style="width:100%;height:100%;object-fit:contain;display:block">
+</div>
+<h3 style="margin:20px 0 8px;font-size:22px;font-family:'Bricolage Grotesque',sans-serif">Écouteurs WATI W-27</h3>
+<p style="margin:0;color:#475467">Filaires stéréo avec micro, jack 3.5 mm.</p>
+</a>
+</article>
+
+<article>
+<a href="https://wa.me/22391231029?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20le%20produit%20%3A%20AFX%202%20en%201.%20Est-il%20disponible%20%3F" target="_blank" rel="noopener noreferrer">
+<div style="width:100%;aspect-ratio:4 / 3;overflow:hidden;border-radius:8px;background:#F5F6F8">
+<img src="./assets/1000075210.jpg" alt="AFX écouteurs 2 en 1" style="width:100%;height:100%;object-fit:contain;display:block">
+</div>
+<h3 style="margin:20px 0 8px;font-size:22px;font-family:'Bricolage Grotesque',sans-serif">AFX 2 en 1</h3>
+<p style="margin:0;color:#475467">Écouteurs sans fil + boîtier multi-places.</p>
+</a>
+</article>
+
+<article>
+<a href="https://wa.me/22391231029?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20le%20produit%20%3A%20%C3%89couteurs%20open-ear.%20Est-il%20disponible%20%3F" target="_blank" rel="noopener noreferrer">
+<div style="width:100%;aspect-ratio:4 / 3;overflow:hidden;border-radius:8px;background:#F5F6F8">
+<img src="./assets/1000075209.jpg" alt="Écouteurs open-ear" style="width:100%;height:100%;object-fit:contain;display:block">
+</div>
+<h3 style="margin:20px 0 8px;font-size:22px;font-family:'Bricolage Grotesque',sans-serif">Écouteurs open-ear</h3>
+<p style="margin:0;color:#475467">Design sport, confortable et stable.</p>
+</a>
+</article>
+
+<article>
+<a href="https://wa.me/22391231029?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20le%20produit%20%3A%20EarPods%20USB-C%2016%20Pro%20Max.%20Est-il%20disponible%20%3F" target="_blank" rel="noopener noreferrer">
+<div style="width:100%;aspect-ratio:4 / 3;overflow:hidden;border-radius:8px;background:#F5F6F8">
+<img src="./assets/1000075207.jpg" alt="EarPods USB-C 16 Pro Max" style="width:100%;height:100%;object-fit:contain;display:block">
+</div>
+<h3 style="margin:20px 0 8px;font-size:22px;font-family:'Bricolage Grotesque',sans-serif">EarPods USB-C 16 Pro Max</h3>
+<p style="margin:0;color:#475467">Écouteurs filaires USB-C, style Apple.</p>
+</a>
+</article>
+
+<article>
+<a href="https://wa.me/22391231029?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20le%20produit%20%3A%20HEPU%20Power%20Bank%20compact.%20Est-il%20disponible%20%3F" target="_blank" rel="noopener noreferrer">
+<div style="width:100%;aspect-ratio:4 / 3;overflow:hidden;border-radius:8px;background:#F5F6F8">
+<img src="./assets/1000075208.jpg" alt="HEPU power bank câbles intégrés" style="width:100%;height:100%;object-fit:contain;display:block">
+</div>
+<h3 style="margin:20px 0 8px;font-size:22px;font-family:'Bricolage Grotesque',sans-serif">HEPU Power Bank compact</h3>
+<p style="margin:0;color:#475467">22.5W, 2 câbles intégrés iPhone &amp; Type-C.</p>
+</a>
+</article>
+
+<article>
+<a href="https://wa.me/22391231029?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20le%20produit%20%3A%20HEPU%2030%20000%20mAh.%20Est-il%20disponible%20%3F" target="_blank" rel="noopener noreferrer">
+<div style="width:100%;aspect-ratio:4 / 3;overflow:hidden;border-radius:8px;background:#F5F6F8">
+<img src="./assets/1000075217.jpg" alt="HEPU Power Bank 30000mAh" style="width:100%;height:100%;object-fit:contain;display:block">
+</div>
+<h3 style="margin:20px 0 8px;font-size:22px;font-family:'Bricolage Grotesque',sans-serif">HEPU 30 000 mAh</h3>
+<p style="margin:0;color:#475467">Grande capacité, 22.5W, 1 to 4.</p>
+</a>
+</article>
+
+<article>
+<a href="https://wa.me/22391231029?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20le%20produit%20%3A%20HEPU%20HP-A19%2030%20000%20mAh.%20Est-il%20disponible%20%3F" target="_blank" rel="noopener noreferrer">
+<div style="width:100%;aspect-ratio:4 / 3;overflow:hidden;border-radius:8px;background:#F5F6F8">
+<img src="./assets/1000075218.jpg" alt="HEPU HP-A19 30000mAh" style="width:100%;height:100%;object-fit:contain;display:block">
+</div>
+<h3 style="margin:20px 0 8px;font-size:22px;font-family:'Bricolage Grotesque',sans-serif">HEPU HP-A19 30 000 mAh</h3>
+<p style="margin:0;color:#475467">Écran digital, 22.5W, multi-sorties.</p>
+</a>
+</article>
+
+<article>
+<a href="https://wa.me/22391231029?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20le%20produit%20%3A%20HEPU%20HP-A41%2010%20000%20mAh.%20Est-il%20disponible%20%3F" target="_blank" rel="noopener noreferrer">
+<div style="width:100%;aspect-ratio:4 / 3;overflow:hidden;border-radius:8px;background:#F5F6F8">
+<img src="./assets/1000075221.jpg" alt="HEPU HP-A41 10000mAh" style="width:100%;height:100%;object-fit:contain;display:block">
+</div>
+<h3 style="margin:20px 0 8px;font-size:22px;font-family:'Bricolage Grotesque',sans-serif">HEPU HP-A41 10 000 mAh</h3>
+<p style="margin:0;color:#475467">Compacte, 22.5W PD, couleur lavande.</p>
+</a>
+</article>
+
+<article>
+<a href="https://wa.me/22391231029?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20le%20produit%20%3A%20HEPU%20HP-A02%2020%20000%20mAh.%20Est-il%20disponible%20%3F" target="_blank" rel="noopener noreferrer">
+<div style="width:100%;aspect-ratio:4 / 3;overflow:hidden;border-radius:8px;background:#F5F6F8">
+<img src="./assets/1000075222.jpg" alt="HEPU HP-A02 20000mAh" style="width:100%;height:100%;object-fit:contain;display:block">
+</div>
+<h3 style="margin:20px 0 8px;font-size:22px;font-family:'Bricolage Grotesque',sans-serif">HEPU HP-A02 20 000 mAh</h3>
+<p style="margin:0;color:#475467">All-in-one, 22.5W PD, 1 to 6.</p>
+</a>
+</article>
+
+<article>
+<a href="https://wa.me/22391231029?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20le%20produit%20%3A%20Yosonda%20Y-P84%2020%20000%20mAh.%20Est-il%20disponible%20%3F" target="_blank" rel="noopener noreferrer">
+<div style="width:100%;aspect-ratio:4 / 3;overflow:hidden;border-radius:8px;background:#F5F6F8">
+<img src="./assets/1000075224.jpg" alt="Yosonda Y-P84 20000mAh" style="width:100%;height:100%;object-fit:contain;display:block">
+</div>
+<h3 style="margin:20px 0 8px;font-size:22px;font-family:'Bricolage Grotesque',sans-serif">Yosonda Y-P84 20 000 mAh</h3>
+<p style="margin:0;color:#475467">Câbles Lightning + Type-C intégrés, 25W.</p>
+</a>
+</article>
+
+<article>
+<a href="https://wa.me/22391231029?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20le%20produit%20%3A%20Yosonda%20Y-P88%2030%20000%20mAh.%20Est-il%20disponible%20%3F" target="_blank" rel="noopener noreferrer">
+<div style="width:100%;aspect-ratio:4 / 3;overflow:hidden;border-radius:8px;background:#F5F6F8">
+<img src="./assets/1000075219.jpg" alt="Yosonda Y-P88 30000mAh" style="width:100%;height:100%;object-fit:contain;display:block">
+</div>
+<h3 style="margin:20px 0 8px;font-size:22px;font-family:'Bricolage Grotesque',sans-serif">Yosonda Y-P88 30 000 mAh</h3>
+<p style="margin:0;color:#475467">Câbles intégrés, écran LED, 22.5W.</p>
+</a>
+</article>
+
+<article>
+<a href="https://wa.me/22391231029?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20le%20produit%20%3A%20Multiprise%20color%C3%A9e.%20Est-il%20disponible%20%3F" target="_blank" rel="noopener noreferrer">
+<div style="width:100%;aspect-ratio:4 / 3;overflow:hidden;border-radius:8px;background:#F5F6F8">
+<img src="./assets/1000075214.jpg" alt="Multiprise colorée" style="width:100%;height:100%;object-fit:contain;display:block">
+</div>
+<h3 style="margin:20px 0 8px;font-size:22px;font-family:'Bricolage Grotesque',sans-serif">Multiprise colorée</h3>
+<p style="margin:0;color:#475467">4 prises universelles + interrupteur.</p>
+</a>
+</article>
+
+<article>
+<a href="https://wa.me/22391231029?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20le%20produit%20%3A%20Multiprise%20avec%20USB.%20Est-il%20disponible%20%3F" target="_blank" rel="noopener noreferrer">
+<div style="width:100%;aspect-ratio:4 / 3;overflow:hidden;border-radius:8px;background:#F5F6F8">
+<img src="./assets/1000075215.jpg" alt="Multiprise USB" style="width:100%;height:100%;object-fit:contain;display:block">
+</div>
+<h3 style="margin:20px 0 8px;font-size:22px;font-family:'Bricolage Grotesque',sans-serif">Multiprise avec USB</h3>
+<p style="margin:0;color:#475467">Prises + ports USB / Type-C, interrupteur.</p>
+</a>
+</article>
+
+<article>
+<a href="https://wa.me/22391231029?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20le%20produit%20%3A%20Multiprises%20blanches.%20Est-il%20disponible%20%3F" target="_blank" rel="noopener noreferrer">
+<div style="width:100%;aspect-ratio:4 / 3;overflow:hidden;border-radius:8px;background:#F5F6F8">
+<img src="./assets/1000075212.jpg" alt="Multiprises blanches" style="width:100%;height:100%;object-fit:contain;display:block">
+</div>
+<h3 style="margin:20px 0 8px;font-size:22px;font-family:'Bricolage Grotesque',sans-serif">Multiprises blanches</h3>
+<p style="margin:0;color:#475467">3, 4 ou 5 prises avec interrupteur.</p>
+</a>
+</article>
+
+<article>
+<a href="https://wa.me/22391231029?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20le%20produit%20%3A%20Ventilateur%20HEPU%20pliable.%20Est-il%20disponible%20%3F" target="_blank" rel="noopener noreferrer">
+<div style="width:100%;aspect-ratio:4 / 3;overflow:hidden;border-radius:8px;background:#F5F6F8">
+<img src="./assets/1000075216.jpg" alt="Ventilateur HEPU" style="width:100%;height:100%;object-fit:contain;display:block">
+</div>
+<h3 style="margin:20px 0 8px;font-size:22px;font-family:'Bricolage Grotesque',sans-serif">Ventilateur HEPU pliable</h3>
+<p style="margin:0;color:#475467">8", éclairage, recharge USB-C, 4000 mAh.</p>
+</a>
+</article>
+
+<article>
+<a href="https://wa.me/22391231029?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20le%20produit%20%3A%20Protection%20UV%20Glue.%20Est-il%20disponible%20%3F" target="_blank" rel="noopener noreferrer">
+<div style="width:100%;aspect-ratio:4 / 3;overflow:hidden;border-radius:8px;background:#F5F6F8">
+<img src="./assets/1000075206.jpg" alt="Protection écran UV Glue" style="width:100%;height:100%;object-fit:contain;display:block">
+</div>
+<h3 style="margin:20px 0 8px;font-size:22px;font-family:'Bricolage Grotesque',sans-serif">Protection UV Glue</h3>
+<p style="margin:0;color:#475467">Verre trempé full cover + lampe UV.</p>
+</a>
+</article>
+
+<article>
+<a href="https://wa.me/22391231029?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20le%20produit%20%3A%20Chargeur%20%2B%20c%C3%A2ble%20Lightning.%20Est-il%20disponible%20%3F" target="_blank" rel="noopener noreferrer">
+<div style="width:100%;aspect-ratio:4 / 3;overflow:hidden;border-radius:8px;background:#F5F6F8">
+<img src="./assets/1000075220.jpg" alt="Chargeur Lightning" style="width:100%;height:100%;object-fit:contain;display:block">
+</div>
+<h3 style="margin:20px 0 8px;font-size:22px;font-family:'Bricolage Grotesque',sans-serif">Chargeur + câble Lightning</h3>
+<p style="margin:0;color:#475467">Adaptateur USB + câble pour iPhone.</p>
+</a>
+</article>
+
+<article>
+<a href="https://wa.me/22391231029?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20le%20produit%20%3A%20AMAYA%20PD%2035W.%20Est-il%20disponible%20%3F" target="_blank" rel="noopener noreferrer">
+<div style="width:100%;aspect-ratio:4 / 3;overflow:hidden;border-radius:8px;background:#F5F6F8">
+<img src="./assets/1000075213.jpg" alt="AMAYA PD 35W" style="width:100%;height:100%;object-fit:contain;display:block">
+</div>
+<h3 style="margin:20px 0 8px;font-size:22px;font-family:'Bricolage Grotesque',sans-serif">AMAYA PD 35W</h3>
+<p style="margin:0;color:#475467">Chargeur rapide + câble Type-C, 365 jours garantie.</p>
+</a>
+</article>
+
+<article>
+<a href="https://wa.me/22391231029?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20le%20produit%20%3A%20Chargeur%20Samsung%20Adaptive.%20Est-il%20disponible%20%3F" target="_blank" rel="noopener noreferrer">
+<div style="width:100%;aspect-ratio:4 / 3;overflow:hidden;border-radius:8px;background:#F5F6F8">
+<img src="./assets/1000075225.jpg" alt="Chargeur Samsung Adaptive" style="width:100%;height:100%;object-fit:contain;display:block">
+</div>
+<h3 style="margin:20px 0 8px;font-size:22px;font-family:'Bricolage Grotesque',sans-serif">Chargeur Samsung Adaptive</h3>
+<p style="margin:0;color:#475467">Charge rapide + câble micro-USB / USB-C.</p>
+</a>
+</article>
+
+<article>
+<a href="https://wa.me/22391231029?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20le%20produit%20%3A%20Samsung%2045W%20PD.%20Est-il%20disponible%20%3F" target="_blank" rel="noopener noreferrer">
+<div style="width:100%;aspect-ratio:4 / 3;overflow:hidden;border-radius:8px;background:#F5F6F8">
+<img src="./assets/1000075223.jpg" alt="Samsung 45W PD" style="width:100%;height:100%;object-fit:contain;display:block">
+</div>
+<h3 style="margin:20px 0 8px;font-size:22px;font-family:'Bricolage Grotesque',sans-serif">Samsung 45W PD</h3>
+<p style="margin:0;color:#475467">Adaptateur 45W + câble USB-C 5A 1,8 m.</p>
+</a>
+</article>
+
+<article>
+<a href="https://wa.me/22391231029?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20le%20produit%20%3A%20Enceinte%20RGB%20Light.%20Est-il%20disponible%20%3F" target="_blank" rel="noopener noreferrer">
+<div style="width:100%;aspect-ratio:4 / 3;overflow:hidden;border-radius:8px;background:#F5F6F8">
+<img src="./assets/1000075252.jpg" alt="Enceinte RGB Light" style="width:100%;height:100%;object-fit:contain;display:block">
+</div>
+<h3 style="margin:20px 0 8px;font-size:22px;font-family:'Bricolage Grotesque',sans-serif">Enceinte RGB Light</h3>
+<p style="margin:0;color:#475467">Bluetooth portable avec lumières RGB.</p>
+</a>
+</article>
+
+<article>
+<a href="https://wa.me/22391231029?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20le%20produit%20%3A%20BoomBest%20enceinte.%20Est-il%20disponible%20%3F" target="_blank" rel="noopener noreferrer">
+<div style="width:100%;aspect-ratio:4 / 3;overflow:hidden;border-radius:8px;background:#F5F6F8">
+<img src="./assets/1000075250.jpg" alt="BoomBest enceinte" style="width:100%;height:100%;object-fit:contain;display:block">
+</div>
+<h3 style="margin:20px 0 8px;font-size:22px;font-family:'Bricolage Grotesque',sans-serif">BoomBest enceinte</h3>
+<p style="margin:0;color:#475467">Portable avec support téléphone et bandoulière.</p>
+</a>
+</article>
+
+<article>
+<a href="https://wa.me/22391231029?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20le%20produit%20%3A%20BoomBest%20BigBoom%20XL.%20Est-il%20disponible%20%3F" target="_blank" rel="noopener noreferrer">
+<div style="width:100%;aspect-ratio:4 / 3;overflow:hidden;border-radius:8px;background:#F5F6F8">
+<img src="./assets/1000075249.jpg" alt="BoomBest BigBoom XL" style="width:100%;height:100%;object-fit:contain;display:block">
+</div>
+<h3 style="margin:20px 0 8px;font-size:22px;font-family:'Bricolage Grotesque',sans-serif">BoomBest BigBoom XL</h3>
+<p style="margin:0;color:#475467">Grande puissance, Bluetooth 5.3, radio FM.</p>
+</a>
+</article>
+
+<article>
+<a href="https://wa.me/22391231029?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20le%20produit%20%3A%20NEWVIEW%20NV-9254.%20Est-il%20disponible%20%3F" target="_blank" rel="noopener noreferrer">
+<div style="width:100%;aspect-ratio:4 / 3;overflow:hidden;border-radius:8px;background:#F5F6F8">
+<img src="./assets/1000075251.jpg" alt="NEWVIEW NV-9254" style="width:100%;height:100%;object-fit:contain;display:block">
+</div>
+<h3 style="margin:20px 0 8px;font-size:22px;font-family:'Bricolage Grotesque',sans-serif">NEWVIEW NV-9254</h3>
+<p style="margin:0;color:#475467">Mini enceinte sans fil, plusieurs couleurs.</p>
+</a>
+</article>
+
+<article>
+<a href="https://wa.me/22391231029?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20le%20produit%20%3A%20Oraimo%20enceinte%20RGB.%20Est-il%20disponible%20%3F" target="_blank" rel="noopener noreferrer">
+<div style="width:100%;aspect-ratio:4 / 3;overflow:hidden;border-radius:8px;background:#F5F6F8">
+<img src="./assets/1000075248.jpg" alt="Oraimo enceinte RGB" style="width:100%;height:100%;object-fit:contain;display:block">
+</div>
+<h3 style="margin:20px 0 8px;font-size:22px;font-family:'Bricolage Grotesque',sans-serif">Oraimo enceinte RGB</h3>
+<p style="margin:0;color:#475467">Bluetooth avec lumières contrôlables via app.</p>
+</a>
+</article>
+
+<article>
+<a href="https://wa.me/22391231029?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20le%20produit%20%3A%20Pro%206.%20Est-il%20disponible%20%3F" target="_blank" rel="noopener noreferrer">
+<div style="width:100%;aspect-ratio:4 / 3;overflow:hidden;border-radius:8px;background:#F5F6F8">
+<img src="./assets/1000075243.jpg" alt="Pro 6 écouteurs" style="width:100%;height:100%;object-fit:contain;display:block">
+</div>
+<h3 style="margin:20px 0 8px;font-size:22px;font-family:'Bricolage Grotesque',sans-serif">Pro 6</h3>
+<p style="margin:0;color:#475467">Écouteurs sans fil, plusieurs couleurs, réduction de bruit.</p>
+</a>
+</article>
+
+<article>
+<a href="https://wa.me/22391231029?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20le%20produit%20%3A%20Mi%20Headset%20M-29.%20Est-il%20disponible%20%3F" target="_blank" rel="noopener noreferrer">
+<div style="width:100%;aspect-ratio:4 / 3;overflow:hidden;border-radius:8px;background:#F5F6F8">
+<img src="./assets/1000075247.jpg" alt="Mi Wireless Headset M-29" style="width:100%;height:100%;object-fit:contain;display:block">
+</div>
+<h3 style="margin:20px 0 8px;font-size:22px;font-family:'Bricolage Grotesque',sans-serif">Mi Headset M-29</h3>
+<p style="margin:0;color:#475467">Casque Bluetooth V5.2, 48h autonomie, HiFi.</p>
+</a>
+</article>
+
+<article>
+<a href="https://wa.me/22391231029?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20le%20produit%20%3A%20Casque%20Cat%20LED.%20Est-il%20disponible%20%3F" target="_blank" rel="noopener noreferrer">
+<div style="width:100%;aspect-ratio:4 / 3;overflow:hidden;border-radius:8px;background:#F5F6F8">
+<img src="./assets/1000075242.jpg" alt="Casque Cat LED" style="width:100%;height:100%;object-fit:contain;display:block">
+</div>
+<h3 style="margin:20px 0 8px;font-size:22px;font-family:'Bricolage Grotesque',sans-serif">Casque Cat LED</h3>
+<p style="margin:0;color:#475467">Oreilles de chat RGB, Bluetooth 5.0.</p>
+</a>
+</article>
+
+<article>
+<a href="https://wa.me/22391231029?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20le%20produit%20%3A%20C%C3%A2ble%20USB-C%2060W.%20Est-il%20disponible%20%3F" target="_blank" rel="noopener noreferrer">
+<div style="width:100%;aspect-ratio:4 / 3;overflow:hidden;border-radius:8px;background:#F5F6F8">
+<img src="./assets/1000075245.jpg" alt="Câble USB-C 60W" style="width:100%;height:100%;object-fit:contain;display:block">
+</div>
+<h3 style="margin:20px 0 8px;font-size:22px;font-family:'Bricolage Grotesque',sans-serif">Câble USB-C 60W</h3>
+<p style="margin:0;color:#475467">1 mètre, charge rapide, orange.</p>
+</a>
+</article>
+
+<article>
+<a href="https://wa.me/22391231029?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20le%20produit%20%3A%20HEPU%20GaN%2020W.%20Est-il%20disponible%20%3F" target="_blank" rel="noopener noreferrer">
+<div style="width:100%;aspect-ratio:4 / 3;overflow:hidden;border-radius:8px;background:#F5F6F8">
+<img src="./assets/1000075241.jpg" alt="HEPU GaN 20W" style="width:100%;height:100%;object-fit:contain;display:block">
+</div>
+<h3 style="margin:20px 0 8px;font-size:22px;font-family:'Bricolage Grotesque',sans-serif">HEPU GaN 20W</h3>
+<p style="margin:0;color:#475467">Chargeur PD 20W + QC3.0, câble Type-C.</p>
+</a>
+</article>
+
+<article>
+<a href="https://wa.me/22391231029?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20le%20produit%20%3A%20C%C3%A2ble%20240W%20%2B%20support.%20Est-il%20disponible%20%3F" target="_blank" rel="noopener noreferrer">
+<div style="width:100%;aspect-ratio:4 / 3;overflow:hidden;border-radius:8px;background:#F5F6F8">
+<img src="./assets/1000075244.jpg" alt="Câble Type-C 240W avec support" style="width:100%;height:100%;object-fit:contain;display:block">
+</div>
+<h3 style="margin:20px 0 8px;font-size:22px;font-family:'Bricolage Grotesque',sans-serif">Câble 240W + support</h3>
+<p style="margin:0;color:#475467">Type-C, support téléphone intégré, charge ultra rapide.</p>
+</a>
+</article>
+
+<article>
+<a href="https://wa.me/22391231029?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20le%20produit%20%3A%20%C3%89couteurs%20open-ear%20clip.%20Est-il%20disponible%20%3F" target="_blank" rel="noopener noreferrer">
+<div style="width:100%;aspect-ratio:4 / 3;overflow:hidden;border-radius:8px;background:#F5F6F8">
+<img src="./assets/1000075246.jpg" alt="Écouteurs open-ear clip" style="width:100%;height:100%;object-fit:contain;display:block">
+</div>
+<h3 style="margin:20px 0 8px;font-size:22px;font-family:'Bricolage Grotesque',sans-serif">Écouteurs open-ear clip</h3>
+<p style="margin:0;color:#475467">Design oreille libre, plusieurs couleurs.</p>
+</a>
+</article>
+
+<article>
+<a href="https://wa.me/22391231029?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20le%20produit%20%3A%20Tecno%20feature%20(nouveau).%20Est-il%20disponible%20%3F" target="_blank" rel="noopener noreferrer">
+<div style="width:100%;aspect-ratio:4 / 3;overflow:hidden;border-radius:8px;background:#F5F6F8">
+<img src="./assets/1000075458.jpg" alt="Tecno téléphone feature" style="width:100%;height:100%;object-fit:contain;display:block">
+</div>
+<h3 style="margin:20px 0 8px;font-size:22px;font-family:'Bricolage Grotesque',sans-serif">Tecno feature (nouveau)</h3>
+<p style="margin:0;color:#475467">Téléphone simple, design noir et or, robuste et autonome.</p>
+</a>
+</article>
+
+<article>
+<a href="https://wa.me/22391231029?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20le%20produit%20%3A%20Verre%20DIAMOND%20ESD.%20Est-il%20disponible%20%3F" target="_blank" rel="noopener noreferrer">
+<div style="width:100%;aspect-ratio:4 / 3;overflow:hidden;border-radius:8px;background:#F5F6F8">
+<img src="./assets/1000075460.jpg" alt="Protection verre DIAMOND ESD" style="width:100%;height:100%;object-fit:contain;display:block">
+</div>
+<h3 style="margin:20px 0 8px;font-size:22px;font-family:'Bricolage Grotesque',sans-serif">Verre DIAMOND ESD</h3>
+<p style="margin:0;color:#475467">Anti-statique, bords incurvés Big Curved Edge.</p>
+</a>
+</article>
+
+<article>
+<a href="https://wa.me/22391231029?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20le%20produit%20%3A%20Verre%2018D%205.8%22%20%2F%2011%20Pro.%20Est-il%20disponible%20%3F" target="_blank" rel="noopener noreferrer">
+<div style="width:100%;aspect-ratio:4 / 3;overflow:hidden;border-radius:8px;background:#F5F6F8">
+<img src="./assets/1000075462.jpg" alt="Verre trempé 18D 11 Pro" style="width:100%;height:100%;object-fit:contain;display:block">
+</div>
+<h3 style="margin:20px 0 8px;font-size:22px;font-family:'Bricolage Grotesque',sans-serif">Verre 18D 5.8" / 11 Pro</h3>
+<p style="margin:0;color:#475467">Film en verre trempé 18D, protection intégrale.</p>
+</a>
+</article>
+
+<article>
+<a href="https://wa.me/22391231029?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20le%20produit%20%3A%20C%C3%A2ble%20ESSAGER%20120W.%20Est-il%20disponible%20%3F" target="_blank" rel="noopener noreferrer">
+<div style="width:100%;aspect-ratio:4 / 3;overflow:hidden;border-radius:8px;background:#F5F6F8">
+<img src="./assets/1000075463.jpg" alt="Câble ESSAGER 120W USB-A vers Type-C" style="width:100%;height:100%;object-fit:contain;display:block">
+</div>
+<h3 style="margin:20px 0 8px;font-size:22px;font-family:'Bricolage Grotesque',sans-serif">Câble ESSAGER 120W</h3>
+<p style="margin:0;color:#475467">USB-A vers Type-C, Super Flash Charge, 6A, tressé.</p>
+</a>
+</article>
+
+<article>
+<a href="https://wa.me/22391231029?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20le%20produit%20%3A%20Chargeur%20Alomar%2035W.%20Est-il%20disponible%20%3F" target="_blank" rel="noopener noreferrer">
+<div style="width:100%;aspect-ratio:4 / 3;overflow:hidden;border-radius:8px;background:#F5F6F8">
+<img src="./assets/1000075464.jpg" alt="Chargeur Alomar 35W 17 Pro Max" style="width:100%;height:100%;object-fit:contain;display:block">
+</div>
+<h3 style="margin:20px 0 8px;font-size:22px;font-family:'Bricolage Grotesque',sans-serif">Chargeur Alomar 35W</h3>
+<p style="margin:0;color:#475467">Adaptateur USB-C + câble, compatible 17 Pro Max, charge rapide.</p>
+</a>
+</article>
+
+<article>
+<a href="https://wa.me/22391231029?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20le%20produit%20%3A%20Chargeur%20TOKE%20313%2050W.%20Est-il%20disponible%20%3F" target="_blank" rel="noopener noreferrer">
+<div style="width:100%;aspect-ratio:4 / 3;overflow:hidden;border-radius:8px;background:#F5F6F8">
+<img src="./assets/1000075459.jpg" alt="Chargeur TOKE 313 50W" style="width:100%;height:100%;object-fit:contain;display:block">
+</div>
+<h3 style="margin:20px 0 8px;font-size:22px;font-family:'Bricolage Grotesque',sans-serif">Chargeur TOKE 313 50W</h3>
+<p style="margin:0;color:#475467">Double USB-C, câble Lightning inclus, charge rapide 50W.</p>
+</a>
+</article>
+
+<article>
+<a href="https://wa.me/22391231029?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20le%20produit%20%3A%20OTG%202%20en%201%20Type-C%20%2B%20Micro.%20Est-il%20disponible%20%3F" target="_blank" rel="noopener noreferrer">
+<div style="width:100%;aspect-ratio:4 / 3;overflow:hidden;border-radius:8px;background:#F5F6F8">
+<img src="./assets/1000075461.jpg" alt="Adaptateur OTG 2 en 1 Type-C + Micro" style="width:100%;height:100%;object-fit:contain;display:block">
+</div>
+<h3 style="margin:20px 0 8px;font-size:22px;font-family:'Bricolage Grotesque',sans-serif">OTG 2 en 1 Type-C + Micro</h3>
+<p style="margin:0;color:#475467">Adaptateur USB OTG, plug and play, Type-C et Micro USB.</p>
+</a>
+</article>
+
+
+</div>
+</section>
+
+<section style="background:#101A2B;color:#FFFFFF;padding:96px 32px;box-sizing:border-box">
+<div style="max-width:1120px;margin:0 auto">
+<h2 style="margin:0 0 48px;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:40px;line-height:1.1">Pourquoi acheter chez Haidara-Electro</h2>
+<div class="points">
+<div>
+<h3 style="margin:0 0 8px;font-size:22px;font-family:'Bricolage Grotesque',sans-serif">Garantie</h3>
+<p style="margin:0;color:#D0D5DD">Garantie sur les produits vendus, avec retour simple. Contactez-nous pour les détails.</p>
+</div>
+<div>
+<h3 style="margin:0 0 8px;font-size:22px;font-family:'Bricolage Grotesque',sans-serif">Livraison</h3>
+<p style="margin:0;color:#D0D5DD">Livraison à Gourma-Rharous et environs. Retrait possible en boutique (quartier Djoulabougou).</p>
+</div>
+<div>
+<h3 style="margin:0 0 8px;font-size:22px;font-family:'Bricolage Grotesque',sans-serif">Conseil</h3>
+<p style="margin:0;color:#D0D5DD">Un doute sur la compatibilité ? Écrivez-nous sur WhatsApp avant d'acheter.</p>
+</div>
+</div>
+</div>
+</section>
+
+<footer id="contact" style="max-width:1120px;margin:0 auto;padding:72px 32px 48px;box-sizing:border-box;display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap">
+<div>
+<h2 style="margin:0 0 16px;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:28px">Nous trouver</h2>
+<p style="margin:0">Quartier Djoulabougou, cercle de Gourma-Rharous,<br>région de Tombouctou, Mali</p>
+<p style="margin:0">Téléphone : 91231029</p>
+<p style="margin:0">WhatsApp : +223 91 23 10 29</p>
+<p style="margin:0">Horaires : Contactez-nous pour confirmer</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start">
+<a href="#mentions">Mentions légales</a>
+<a href="#">Conditions générales de vente</a>
+<a href="#">Politique de retour</a>
+<p style="margin:16px 0 0;color:#475467;font-size:14px">© 2026 Haidara-Electro</p>
+</div>
+</footer>
+
+<section id="mentions" style="max-width:1120px;margin:0 auto;padding:0 32px 72px;box-sizing:border-box;font-size:15px;color:#475467">
+<h2 style="margin:0 0 20px;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:24px;color:#101A2B">Mentions légales</h2>
+<p style="margin:0 0 8px">Éditeur du site : Haidara-Electro, siège social : Quartier Djoulabougou, cercle de Gourma-Rharous, région de Tombouctou, Mali.</p>
+<p style="margin:0 0 8px">Contact : 91231029 / WhatsApp +223 91 23 10 29</p>
+<p style="margin:0 0 8px">Hébergeur : GitHub Pages.</p>
+
+</section>
+
+<a class="whatsapp-float" href="https://wa.me/22391231029?text=Bonjour%2C%20je%20souhaite%20un%20renseignement%20sur%20vos%20produits." target="_blank" rel="noopener noreferrer" aria-label="Contacter Aidara électro sur WhatsApp" title="Écrivez-nous sur WhatsApp">
+<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+<path d="M16 3.5c-6.7 0-12.1 5-12.1 11.2 0 2.2.7 4.3 2.1 6L4.7 27l6.4-1.6c1.5.7 3.2 1 4.9 1 6.7 0 12.1-5 12.1-11.2S22.7 3.5 16 3.5z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<path d="M11 9.5c-.6 0-1.1.4-1.4 1-.4.8-.5 1.6-.3 2.4.4 1.5 1.4 3.2 2.8 4.5 1.5 1.4 3.2 2.4 4.7 2.7.7.2 1.5.1 2.2-.3.6-.3 1-.8 1.1-1.4l.2-.8c.1-.4-.1-.8-.5-1l-2.1-1c-.4-.2-.8-.1-1.1.2l-.8.9c-1.3-.6-2.3-1.6-2.9-2.9l.9-.8c.3-.3.4-.7.2-1.1l-1-2.1c-.2-.4-.6-.6-1-.5z" fill="currentColor"/>
+</svg>
+<span class="whatsapp-float__label">Écrivez-nous sur WhatsApp</span>
+</a>
+
+</div>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function() {
+    navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).catch(function(err) {
+      console.log('SW registration failed:', err);
+    });
+  });
+}
+</script>
+
+<script src="./features.js"></script>
+</body>
+</html>

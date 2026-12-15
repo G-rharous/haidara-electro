@@ -1,0 +1,18 @@
+{
+  "name": "haidara-electro-api",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node --watch server.mjs",
+    "db:setup": "node scripts/setup-db.mjs",
+    "catalog:import": "node scripts/import-catalog.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "pg": "^8.16.3"
+  }
+}
