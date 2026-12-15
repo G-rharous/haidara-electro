@@ -23,11 +23,11 @@ services:
       - key: ADMIN_PASSWORD
         sync: false
       - key: AI_API_URL
-        value: https://api.openai.com/v1/chat/completions
+        value: https://openrouter.ai/api/v1/chat/completions
       - key: AI_API_KEY
         sync: false
       - key: AI_MODEL
-        value: gpt-4o-mini
+        value: openrouter/free
 databases:
   - name: haidara-electro-db
     databaseName: haidara_electro
