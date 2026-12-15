@@ -821,6 +821,12 @@ footer>div:last-child a:hover{color:#e65d12}
 
 <script>
 if ('serviceWorker' in navigator) {
+  const hadServiceWorkerController = Boolean(navigator.serviceWorker.controller);
+  if (hadServiceWorkerController) {
+    navigator.serviceWorker.addEventListener('controllerchange', function() {
+      window.location.reload();
+    });
+  }
   window.addEventListener('load', function() {
     navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).catch(function(err) {
       console.log('SW registration failed:', err);

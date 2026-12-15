@@ -1,4 +1,4 @@
-const CACHE = 'haidara-v20';
+const CACHE = 'haidara-v21';
 const ASSETS = [
   './',
   './index.html',
