@@ -1,4 +1,4 @@
-const CACHE = 'haidara-v21';
+const CACHE = 'haidara-v22';
 const ASSETS = [
   './',
   './index.html',
@@ -66,7 +66,11 @@ const ASSETS = [
   './assets/1000075461.jpg',
   './assets/1000075462.jpg',
   './assets/1000075463.jpg',
-  './assets/1000075464.jpg'
+  './assets/1000075464.jpg',
+  './assets/enceinte-portable-sing-e.jpg',
+  './assets/cable-nqtel-usb-c-lightning.jpg',
+  './assets/trepied-neepho-np-z1.jpg',
+  './assets/perche-selfie-h12d.jpg'
 ];
 
 async function precacheAssets(cache) {
