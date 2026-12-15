@@ -1,6 +1,7 @@
 import crypto from 'node:crypto';
 import express from 'express';
 import pg from 'pg';
+import { createAssistantHandler } from './assistant.mjs';
 
 const { Pool } = pg;
 const app = express();
@@ -222,50 +223,14 @@ app.post('/api/orders', rateLimit(12, 'une minute'), async (req, res) => {
   }
 });
 
-app.post('/api/assistant', rateLimit(10, 'une minute'), async (req, res) => {
-  if (!process.env.AI_API_URL || !process.env.AI_API_KEY || !process.env.AI_MODEL) {
-    return res.status(503).json({ error: 'Assistant IA non configuré.' });
-  }
-  const question = req.body?.question;
-  if (!validText(question, 1000)) return res.status(400).json({ error: 'Question invalide.' });
-  try {
+app.post('/api/assistant', rateLimit(10, 'une minute'), createAssistantHandler({
+  queryProducts: async () => {
     const { rows } = await pool.query(
       'SELECT name, description, price_xof, stock FROM products WHERE active = TRUE ORDER BY name LIMIT 100'
     );
-    const response = await fetch(process.env.AI_API_URL, {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${process.env.AI_API_KEY}`,
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({
-        model: process.env.AI_MODEL,
-        messages: [
-          {
-            role: 'system',
-            content: `Tu es le conseiller d’Aidara électro à Gourma-Rharous, Mali. Réponds uniquement en français, clairement et brièvement. Ne propose que les produits du catalogue ci-dessous. Ne jamais inventer de prix, de stock ou de caractéristique absente du catalogue. Pour une compatibilité ou une livraison incertaine, conseille de confirmer avec la boutique. Les commandes se retirent ou se paient à la boutique. Catalogue actuel : ${JSON.stringify(rows)}`
-          },
-          { role: 'user', content: question.trim() }
-        ],
-        max_tokens: 300
-      }),
-      signal: AbortSignal.timeout(15000)
-    });
-    if (!response.ok) {
-      console.error('AI provider returned status:', response.status);
-      return res.status(502).json({ error: 'Le service de conseil est momentanément indisponible.' });
-    }
-    const payload = await response.json();
-    const answer = payload.choices?.[0]?.message?.content;
-    if (typeof answer !== 'string' || !answer.trim()) {
-      return res.status(502).json({ error: 'Le service de conseil a renvoyé une réponse invalide.' });
-    }
-    res.json({ answer: answer.trim() });
-  } catch (error) {
-    console.error('AI request failed:', error);
-    res.status(502).json({ error: 'Impossible de contacter le conseiller IA.' });
+    return rows;
   }
-});
+}));
 
 app.post('/api/admin/session', rateLimit(5, 'une minute'), (req, res) => {
   const email = req.body?.email;
